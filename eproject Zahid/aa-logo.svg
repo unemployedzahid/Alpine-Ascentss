@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112" width="440" height="224">
+    <!-- Alpine Ascents logo: two letter "A"s shaped like mountain peaks -->
+    <title>Alpine Ascents</title>
+
+    <!-- back peak (copper "A") -->
+    <path fill="#C47A45" fill-rule="evenodd"
+          d="M92 104 L152 8 L212 104 L188.5 104 L176 84 L128 84 L115.5 104 Z M152 44 L168.25 70 L135.75 70 Z"/>
+    <!-- shadow on the right side of the copper peak -->
+    <path fill="#000000" fill-opacity="0.18"
+          d="M152 8 L212 104 L188.5 104 L176 84 L168.25 70 L152 44 Z"/>
+    <!-- snow cap on the copper peak -->
+    <path fill="#FFFFFF"
+          d="M152 8 L164.5 28 L158 24 L152 31 L146 24 L139.5 28 Z"/>
+
+    <!-- front peak (white "A") -->
+    <path fill="#FFFFFF" fill-rule="evenodd"
+          d="M8 104 L68 8 L128 104 L104.5 104 L92 84 L44 84 L31.5 104 Z M68 44 L84.25 70 L51.75 70 Z"/>
+    <!-- soft shadow on the right side of the white peak -->
+    <path fill="#14263D" fill-opacity="0.18"
+          d="M68 8 L128 104 L104.5 104 L92 84 L84.25 70 L68 44 Z"/>
+</svg>

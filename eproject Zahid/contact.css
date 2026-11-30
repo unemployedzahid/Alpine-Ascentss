@@ -1,0 +1,1497 @@
+/* =========================================
+   ALPINE ASCENTS - Contact Us Stylesheet (contact.html)
+   ========================================= */
+/* ---------- Colour Variables ---------- */
+:root {
+    --navy: #14263D;
+    --green: #244B3C;
+    --teal: #367C80;
+    --copper: #C47A45;
+    --cream: #F7F5F0;
+    --white: #ffffff;
+    --text: #3d4550;
+}
+
+/* ---------- Basic Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--white);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-left: 0;  /* Bootstrap adds side padding to .container, our design does not */
+    padding-right: 0;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+/* ---------- Headings ---------- */
+.section-title {
+    color: var(--navy);
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+    padding-bottom: 14px;
+}
+
+/* small copper line under each heading */
+.section-title::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background-color: var(--copper);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title.left {
+    text-align: left;
+}
+
+.section-title.left::after {
+    left: 0;
+    transform: none;
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 45px;
+    color: #666;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    background-color: var(--copper);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-weight: 500;
+    border: 2px solid var(--copper);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+    background-color: #a8632f;
+    border-color: #a8632f;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--white);
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--navy);
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+/* faded see-through navbar with a light blur (frosted glass) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: rgba(20, 38, 61, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+/* after scrolling down it gets a little darker but stays see-through (class added by script.js) */
+.navbar.scrolled {
+    background-color: rgba(20, 38, 61, 0.7);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 82px;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* transparent MX logo: the white M shows on the dark navbar */
+.logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.logo-text span {
+    color: var(--copper);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+}
+
+.nav-links a {
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 15px;
+    transition: background-color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: var(--teal);
+}
+
+/* active page link */
+.nav-links a.active {
+    background-color: var(--copper);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   CONTACT PAGE
+   ========================================= */
+.contact {
+    padding: 127px 0 45px; /* 82px extra for the fixed navbar */
+    background-color: var(--cream);
+}
+
+.contact-box {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    max-width: 950px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* left side: faded mountain photo with a dark layer on top so the text is easy to read */
+.contact-info {
+    background-color: var(--navy); /* shows if the photo does not load */
+    background-image: linear-gradient(rgba(20, 38, 61, 0.72), rgba(20, 38, 61, 0.72)),
+                      url("https://images.unsplash.com/photo-1505713379692-161f421aad05?auto=format&fit=crop&w=900&q=80");
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 40px 35px;
+}
+
+.contact-info h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.contact-info > p {
+    color: #d9e3de;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--copper);
+    color: var(--white);
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.info-item p {
+    font-size: 14px;
+    color: #d9e3de;
+}
+
+/* right side */
+.contact-form {
+    background-color: var(--white);
+    padding: 40px 35px;
+}
+
+.contact-form h2 {
+    color: var(--navy);
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 9px 12px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* ---------- form validation ---------- */
+/* red border + a small shake on a wrong field */
+.contact-form input.invalid,
+.contact-form textarea.invalid {
+    border-color: #d64545;
+    background-color: #fff6f6;
+    animation: fieldShake 0.45s ease;
+}
+
+/* green border once the field is correct */
+.contact-form input.valid,
+.contact-form textarea.valid {
+    border-color: #2e9e6b;
+}
+
+/* error text under the field, slides open when there is an error */
+.field-error {
+    max-height: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    color: #d64545;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: max-height 0.3s ease, margin 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.field-error::before {
+    content: "\26A0  ";
+}
+
+.field-error.show {
+    max-height: 40px;
+    margin: -8px 0 12px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fieldShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+
+body.dark .contact-form input.invalid,
+body.dark .contact-form textarea.invalid {
+    border-color: #ff6b6b;
+    background-color: #2a1a1f;
+}
+
+body.dark .field-error {
+    color: #ff8a8a;
+}
+
+.contact-form .btn {
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+    background-color: #18352F; /* deep mountain green */
+    color: #d3ddd9;
+    padding-top: 55px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.footer-about {
+    max-width: 420px;
+}
+
+.footer-about h3 {
+    color: var(--white);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.footer-about h3 span {
+    color: #D58A48;
+}
+
+.footer-links h4 {
+    color: var(--white);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D58A48;
+    display: inline-block;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 6px;
+}
+
+.footer-links a {
+    color: #d3ddd9;
+    display: inline-block;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.footer-links a:hover {
+    color: #D58A48;
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    padding: 18px 0;
+    font-size: 14px;
+    background-color: #132b26; /* a little darker green */
+}
+
+/* on phones the two footer columns go under each other */
+@media (max-width: 768px) {
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   FAQ BUTTON BOX (the full FAQ is on its own page, faq.html)
+   ========================================= */
+.faq-cta {
+    background-color: #F7F8F6;
+    padding: 60px 0 70px;
+    border-top: 1px solid #e6e8e3;
+}
+
+.faq-cta-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 45px 50px;
+    border-radius: 18px;
+    overflow: hidden;
+    color: var(--white);
+    background:
+        linear-gradient(110deg, rgba(20, 38, 61, 0.96) 35%, rgba(20, 38, 61, 0.55)),
+        url("https://images.unsplash.com/photo-1490791539531-102a1e0beb7b?auto=format&fit=crop&w=1400&q=80") center / cover;
+    box-shadow: 0 18px 40px rgba(20, 38, 61, 0.25);
+}
+
+/* hidden until its opening animation plays (class removed by script.js) */
+.faq-cta-box.cta-wait {
+    opacity: 0;
+}
+
+/* soft copper light that slowly drifts across the box */
+.faq-cta-box::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -30%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(closest-side, rgba(213, 138, 72, 0.35), rgba(213, 138, 72, 0));
+    animation: ctaGlow 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.faq-cta-text {
+    position: relative;
+    max-width: 560px;
+}
+
+.faq-small-heading {
+    color: #D58A48;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.faq-cta-text h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.faq-cta-text p:last-child {
+    color: #c9d3de;
+}
+
+/* the button pulses and a shine runs over it to catch the eye */
+.faq-cta-btn {
+    position: relative;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 34px;
+    border-radius: 40px;
+    font-size: 16px;
+    overflow: hidden;
+    animation: ctaPulse 2.2s ease-in-out infinite;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.faq-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    transform: skewX(-20deg);
+    animation: ctaShine 2.8s ease-in-out infinite;
+}
+
+.faq-cta-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+.faq-cta-arrow {
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.faq-cta-btn:hover .faq-cta-arrow {
+    transform: translateX(6px);
+}
+
+@keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(196, 122, 69, 0.55); }
+    50% { box-shadow: 0 0 0 14px rgba(196, 122, 69, 0); }
+}
+
+@keyframes ctaShine {
+    0% { left: -60%; }
+    60%, 100% { left: 130%; }
+}
+
+@keyframes ctaGlow {
+    from { transform: translateX(0); }
+    to { transform: translateX(160%); }
+}
+
+body.dark .faq-cta {
+    background-color: #15222f;
+    border-color: #22303f;
+}
+
+@media (max-width: 768px) {
+    .faq-cta {
+        padding: 40px 0 50px;
+    }
+
+    .faq-cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 24px;
+    }
+
+    .faq-cta-text h2 {
+        font-size: 27px;
+    }
+}
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Mobile phones */
+@media (max-width: 768px) {
+    .logo-img {
+        height: 40px;
+        width: auto;
+    }
+
+    /* mobile menu */
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background-color: var(--navy);
+        padding: 10px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 5%;
+        border-radius: 0;
+    }
+
+    .contact {
+        padding: 107px 0 25px;
+    }
+
+    .contact-box {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo {
+        font-size: 15px;
+        gap: 8px;
+    }
+
+    .logo-img {
+        height: 34px;
+        width: auto;
+    }
+}
+
+/* =========================================
+   DARK / LIGHT MODE SWITCH
+   A day/night switch: blue sky with a sun and a cloud,
+   or night sky with a moon and stars.
+   ========================================= */
+.theme-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 500;
+}
+
+.theme-toggle {
+    position: relative;
+    display: block;
+    width: 74px;
+    height: 38px;
+    padding: 0;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: linear-gradient(135deg, #8fd0f7, #3a8fd6);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(20, 38, 61, 0.35);
+    transition: border-color 0.6s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.07);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--copper);
+    outline-offset: 3px;
+}
+
+/* night sky fades in over the day sky */
+.theme-toggle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #22335a, #0a1220);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* the knob: a glowing sun by day, a moon with craters by night */
+.toggle-knob {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff7cf, #ffd23f 60%, #f5a623);
+    box-shadow: 0 0 12px 3px rgba(255, 210, 63, 0.75);
+    transition: transform 0.65s cubic-bezier(0.68, -0.4, 0.27, 1.4), background 0.6s, box-shadow 0.6s;
+}
+
+.toggle-knob::before,
+.toggle-knob::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(140, 152, 168, 0.55);
+    opacity: 0;
+    transition: opacity 0.5s ease 0.2s;
+}
+
+.toggle-knob::before {
+    top: 6px;
+    left: 7px;
+    width: 7px;
+    height: 7px;
+}
+
+.toggle-knob::after {
+    top: 14px;
+    left: 14px;
+    width: 5px;
+    height: 5px;
+}
+
+/* little stars (only at night) */
+.toggle-stars {
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    z-index: 1;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 9px 7px #ffffff, 17px -2px #ffffff, 5px 15px rgba(255, 255, 255, 0.8), 23px 12px rgba(255, 255, 255, 0.7);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.5s ease, transform 0.6s ease;
+}
+
+/* a small cloud (only by day) */
+.toggle-cloud {
+    position: absolute;
+    top: 15px;
+    right: 9px;
+    z-index: 1;
+    width: 22px;
+    height: 9px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.toggle-cloud::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+/* night state */
+body.dark .theme-toggle {
+    border-color: rgba(196, 122, 69, 0.9);
+}
+
+body.dark .theme-toggle::before {
+    opacity: 1;
+}
+
+body.dark .toggle-knob {
+    transform: translateX(36px) rotate(360deg);
+    background: radial-gradient(circle at 35% 35%, #ffffff, #dfe6ee 60%, #b9c4d0);
+    box-shadow: 0 0 10px 2px rgba(220, 230, 240, 0.5);
+}
+
+body.dark .toggle-knob::before,
+body.dark .toggle-knob::after {
+    opacity: 1;
+}
+
+body.dark .toggle-stars {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.dark .toggle-cloud {
+    opacity: 0;
+    transform: translateX(24px);
+}
+
+/* hint bubble above the switch */
+.theme-tip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 16px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px 9px 14px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(20, 38, 61, 0.28);
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+
+/* small arrow pointing down at the switch */
+.theme-tip::after {
+    content: "";
+    position: absolute;
+    right: 28px;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background-color: inherit;
+    transform: rotate(45deg);
+}
+
+.theme-tip.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.theme-tip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--copper);
+    animation: tipDot 1.2s ease-in-out infinite;
+}
+
+.theme-tip-close {
+    border: none;
+    background: none;
+    padding: 0 2px;
+    font-size: 18px;
+    line-height: 1;
+    color: #8a939c;
+    cursor: pointer;
+}
+
+.theme-tip-close:hover {
+    color: var(--copper);
+}
+
+/* copper ring that pulses around the switch while the hint is showing */
+.theme-wrap.pulse::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 74px;
+    height: 38px;
+    border-radius: 30px;
+    border: 2px solid var(--copper);
+    animation: ringPulse 1.4s ease-out infinite;
+    pointer-events: none;
+}
+
+body.dark .theme-tip {
+    color: #f2f4f6;
+    background-color: #1b2a3b;
+}
+
+@keyframes tipDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.5); opacity: 0.5; }
+}
+
+@keyframes ringPulse {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.5, 1.9); opacity: 0; }
+}
+
+/* =========================================
+   SMOOTH DARK / LIGHT CHANGE
+   For a moment (class "theme-fade" added by script.js) every colour on the
+   page changes slowly, so the page fades gently into the other mode.
+   The switch itself is left out so its knob can still slide.
+   ========================================= */
+body.theme-fade,
+body.theme-fade *:not(.theme-wrap, .theme-wrap *),
+body.theme-fade *:not(.theme-wrap, .theme-wrap *)::before,
+body.theme-fade *:not(.theme-wrap, .theme-wrap *)::after {
+    transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease,
+                box-shadow 0.6s ease, fill 0.6s ease, stroke 0.6s ease !important;
+}
+
+@media (max-width: 768px) {
+    .theme-wrap {
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+
+/* =========================================
+   DARK MODE (class "dark" is added to <body> by script.js)
+   ========================================= */
+body.dark {
+    background-color: #0f1a26;
+    color: #d6dde5;
+}
+
+/* sections that were cream */
+body.dark .welcome,
+body.dark .mountains,
+body.dark .mission,
+body.dark .team,
+body.dark .gallery,
+body.dark .contact,
+body.dark .faq {
+    background-color: #15222f;
+    border-color: #22303f;
+}
+
+/* white cards and boxes */
+body.dark .card,
+body.dark .mountain-card,
+body.dark .core-card,
+body.dark .team-card,
+body.dark .gallery-item,
+body.dark .contact-form,
+body.dark .faq-item,
+body.dark .mission-box {
+    background-color: #1b2a3b;
+}
+
+/* headings that were dark navy */
+body.dark .section-title,
+body.dark .card-body h3,
+body.dark .mountain-info h3,
+body.dark .core-info h3,
+body.dark .team-card h3,
+body.dark .gallery-item h3,
+body.dark .contact-form h2,
+body.dark .contact-form label,
+body.dark .faq-intro h2,
+body.dark .faq-question {
+    color: #f2f4f6;
+}
+
+/* light grey text */
+body.dark .section-intro,
+body.dark .gallery-item figcaption p,
+body.dark .faq-text,
+body.dark .faq-answer p {
+    color: #a9b4c0;
+}
+
+/* green and teal text made brighter so it shows on dark */
+body.dark .welcome-text strong,
+body.dark .mountain-info p,
+body.dark .team-card p span {
+    color: #8fcfb0;
+}
+
+body.dark .core-role,
+body.dark .read-more {
+    color: #5fb3b8;
+}
+
+/* form boxes */
+body.dark .contact-form input,
+body.dark .contact-form textarea {
+    background-color: #0f1a26;
+    color: #e6ebf0;
+    border-color: #2f4256;
+}
+
+/* white button on the About page */
+body.dark .btn-light {
+    background-color: #1b2a3b;
+    color: #f0b07c;
+}
+
+/* =========================================
+   LOGO POPUP (opens when the navbar logo is clicked)
+   ========================================= */
+.logo-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(circle at center, rgba(36, 75, 60, 0.96), rgba(10, 20, 33, 0.98));
+}
+
+.logo-popup.open {
+    display: flex;
+    animation: popupFadeIn 0.4s ease both;
+}
+
+/* white flash when it opens */
+.logo-popup.open::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #ffffff;
+    animation: flash 0.6s ease-out both;
+    pointer-events: none;
+}
+
+.logo-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    z-index: 2;
+    color: #ffffff;
+    font-size: 46px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.logo-close:hover {
+    color: var(--copper);
+    transform: rotate(90deg);
+}
+
+.logo-stage {
+    position: relative;
+    text-align: center;
+}
+
+/* the big logo: spins in from far away, lands with a bounce, then floats and glows */
+.logo-big {
+    position: relative;
+    z-index: 1;
+    width: 560px;
+    max-width: 82vw;
+    animation: logoSpinIn 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+               logoFloat 3s ease-in-out 1.5s infinite;
+}
+
+/* copper rings that ripple out behind the logo */
+.logo-ring {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    border: 3px solid var(--copper);
+    border-radius: 50%;
+    opacity: 0;
+    animation: ripple 2.4s ease-out 0.9s infinite;
+}
+
+.logo-ring.ring2 {
+    animation-delay: 1.7s;
+}
+
+.logo-ring.ring3 {
+    animation-delay: 2.5s;
+}
+
+/* company name under the logo: letters close in from wide spacing */
+.logo-name {
+    margin-top: 18px;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    animation: nameIn 1s ease 1.1s both;
+}
+
+.logo-name span {
+    color: var(--copper);
+}
+
+/* closing: the logo spins away and shrinks */
+.logo-popup.closing {
+    animation: popupFadeOut 0.6s ease 0.1s both;
+}
+
+.logo-popup.closing .logo-big {
+    animation: logoSpinOut 0.6s ease-in both;
+}
+
+.logo-popup.closing .logo-name,
+.logo-popup.closing .logo-ring {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes popupFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popupFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes flash {
+    from { opacity: 0.8; }
+    to { opacity: 0; }
+}
+
+@keyframes logoSpinIn {
+    0% {
+        opacity: 0;
+        transform: perspective(900px) scale(0.1) rotateY(-720deg) rotateZ(-40deg);
+        filter: blur(20px) brightness(3);
+    }
+    60% {
+        opacity: 1;
+        transform: perspective(900px) scale(1.18) rotateY(15deg) rotateZ(4deg);
+        filter: blur(0) brightness(1.4);
+    }
+    80% {
+        transform: perspective(900px) scale(0.94) rotateY(-6deg) rotateZ(-1deg);
+        filter: brightness(1.1);
+    }
+    100% {
+        transform: perspective(900px) scale(1) rotateY(0) rotateZ(0);
+        filter: brightness(1);
+    }
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+        filter: drop-shadow(0 0 8px rgba(196, 122, 69, 0.35));
+    }
+    50% {
+        transform: translateY(-12px);
+        filter: drop-shadow(0 0 30px rgba(196, 122, 69, 0.9));
+    }
+}
+
+@keyframes logoSpinOut {
+    to {
+        opacity: 0;
+        transform: perspective(900px) scale(0.1) rotateY(540deg);
+        filter: blur(12px);
+    }
+}
+
+@keyframes ripple {
+    from {
+        transform: scale(0.3);
+        opacity: 0.9;
+    }
+    to {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+@keyframes nameIn {
+    from {
+        opacity: 0;
+        letter-spacing: 40px;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        letter-spacing: 8px;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-name {
+        font-size: 18px;
+        letter-spacing: 5px;
+    }
+
+    .logo-ring {
+        width: 200px;
+        height: 200px;
+        margin: -100px 0 0 -100px;
+    }
+}
+
+/* =========================================
+   PRELOADER (logo screen when the page opens)
+   Pure CSS: it lifts away by itself after about 1 second,
+   even if JavaScript does not run.
+   ========================================= */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #1d3a33, #0b1622);
+    animation: preloaderOut 0.55s cubic-bezier(0.7, 0, 0.3, 1) 0.95s forwards;
+}
+
+.preloader-inner {
+    text-align: center;
+}
+
+.preloader-logo {
+    width: 230px;
+    max-width: 60vw;
+    margin: 0 auto; /* images are block elements in this site, so centre with margin */
+    animation: preloaderLogo 0.9s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
+}
+
+.preloader-name {
+    margin-top: 14px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    animation: preloaderName 0.5s ease 0.15s both;
+}
+
+.preloader-name span {
+    color: var(--copper);
+}
+
+/* copper loading line */
+.preloader-bar {
+    width: 180px;
+    height: 3px;
+    margin: 16px auto 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.preloader-bar span {
+    display: block;
+    height: 100%;
+    background-color: var(--copper);
+    transform-origin: left;
+    animation: preloaderBar 0.9s ease-in-out both;
+}
+
+@keyframes preloaderLogo {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-180deg);
+        filter: blur(10px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.12) rotate(6deg);
+        filter: blur(0);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes preloaderName {
+    from {
+        opacity: 0;
+        letter-spacing: 30px;
+    }
+    to {
+        opacity: 1;
+        letter-spacing: 6px;
+    }
+}
+
+@keyframes preloaderBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* the whole screen lifts up like a curtain */
+@keyframes preloaderOut {
+    to {
+        transform: translateY(-100%);
+        visibility: hidden;
+    }
+}
+
+/* =========================================
+   SCROLL ANIMATIONS (every page)
+   The "anim" classes are added by script.js,
+   so without JavaScript everything just shows normally.
+   Only transform and opacity are animated, which the
+   graphics card handles, so it stays smooth on slow PCs.
+   ========================================= */
+
+/* stop elements that slide in from the side from making a sideways scrollbar */
+body {
+    overflow-x: hidden;
+}
+
+/* phone browsers sometimes ignore the body rule, so clip each section too
+   (clip, unlike hidden, keeps the sticky FAQ column working) */
+section,
+footer {
+    overflow-x: clip;
+}
+
+/* copper progress bar at the very top that fills while scrolling */
+.scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--copper);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 200;
+}
+
+/* starting state: rise up from below */
+.anim {
+    opacity: 0;
+    transform: translateY(70px);
+    transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    backface-visibility: hidden;
+}
+
+/* slide in from the left */
+.anim.from-left {
+    transform: translateX(-140px) rotate(-3deg);
+}
+
+/* slide in from the right with a small tilt */
+.anim.from-right {
+    transform: translateX(140px) rotate(4deg) scale(0.92);
+}
+
+/* zoom in */
+.anim.zoom {
+    transform: scale(0.5);
+}
+
+/* flip up like a card being turned over */
+.anim.flip {
+    transform: perspective(900px) rotateX(60deg) translateY(90px);
+    transform-origin: bottom center;
+}
+
+/* when scrolling back up, elements that left at the top come back down from above */
+.anim.above {
+    transform: translateY(-70px) scale(0.95);
+}
+
+/* final state when the element is on screen */
+.anim.in-view {
+    opacity: 1;
+    transform: none;
+}
+
+/* copper line under headings grows from 0 to full width */
+.section-title.anim::after {
+    width: 0;
+    transition: width 0.8s ease 0.4s;
+}
+
+.section-title.anim.in-view::after {
+    width: 60px;
+}
+
+/* people who turn off motion in their device settings get no animations */
+@media (prefers-reduced-motion: reduce) {
+    .preloader {
+        display: none;
+    }
+
+    .anim {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   BOTTOM TICKER (every page)
+   A thin bar at the bottom that keeps scrolling: today's date and the time.
+   The text is added by script.js.
+   ========================================= */
+body {
+    padding-bottom: 36px; /* so the ticker never covers the end of the footer */
+}
+
+.ticker {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 450;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    overflow: hidden;
+    background-color: var(--navy);
+    border-top: 2px solid var(--copper);
+    color: #e6ebf0;
+    font-size: 13px;
+}
+
+/* two copies of the same text move left; when the first copy is gone the
+   second one is exactly where the first started, so it looks endless */
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerMove 45s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused; /* stop moving while the mouse is on it */
+}
+
+.ticker-group {
+    display: flex;
+}
+
+.ticker-item {
+    padding: 0 26px;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes tickerMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* the dark / light switch sits just above the ticker */
+.theme-wrap {
+    bottom: 50px;
+}
+
+@media (max-width: 768px) {
+    .theme-wrap {
+        bottom: 48px;
+    }
+}
+
+body.dark .ticker {
+    background-color: #0b141e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+    }
+}
